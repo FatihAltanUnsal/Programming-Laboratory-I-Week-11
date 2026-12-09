@@ -10,11 +10,11 @@ public class TrafficLightController extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout(10, 10));
 
-        // Trafik ışığı paneli
+        
         lightPanel = new TrafficLightPanel();
         add(lightPanel, BorderLayout.CENTER);
 
-        // Restart butonu
+       
         JButton restartButton = new JButton("Restart");
         restartButton.setFont(new Font("Arial", Font.BOLD, 14));
         restartButton.setFocusPainted(false);
@@ -26,7 +26,7 @@ public class TrafficLightController extends JFrame {
         add(buttonPanel, BorderLayout.SOUTH);
 
         pack();
-        setLocationRelativeTo(null); // Pencereyi ekranda ortala
+        setLocationRelativeTo(null);
         setResizable(false);
     }
 
@@ -56,7 +56,7 @@ class TrafficLightPanel extends JPanel {
     private int secondsInPhase = 0;
     private final Timer timer;
 
-    // Aktif ve sönük (dim) renkler
+    
     private static final Color RED_ON = new Color(235, 30, 30);
     private static final Color RED_OFF = new Color(75, 20, 20);
 
@@ -70,7 +70,7 @@ class TrafficLightPanel extends JPanel {
         setPreferredSize(new Dimension(220, 380));
         setBackground(new Color(240, 240, 240));
 
-        // Her 1000 ms (1 saniye) bir tetiklenen Timer
+        
         timer = new Timer(1000, e -> tick());
         timer.start();
     }
@@ -92,7 +92,7 @@ class TrafficLightPanel extends JPanel {
     public void restartCycle() {
         activeLight = Light.RED;
         secondsInPhase = 0;
-        timer.restart(); // Bir sonraki tick'in tam 1 saniye sonra gelmesini sağlar
+        timer.restart(); 
         repaint();
     }
 
@@ -103,7 +103,7 @@ class TrafficLightPanel extends JPanel {
         Graphics2D g2d = (Graphics2D) g;
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-        // Gövde (Housing) çizimi
+        
         int housingWidth = 120;
         int housingHeight = 320;
         int housingX = (getWidth() - housingWidth) / 2;
@@ -116,21 +116,21 @@ class TrafficLightPanel extends JPanel {
         g2d.setStroke(new BasicStroke(3));
         g2d.drawRoundRect(housingX, housingY, housingWidth, housingHeight, 30, 30);
 
-        // Lambaların boyut ve konum hesaplamaları
+        
         int diameter = 76;
         int lampX = housingX + (housingWidth - diameter) / 2;
         int topY = housingY + 24;
         int gap = 22;
 
-        // Kırmızı Lamba (Üst)
+       
         g2d.setColor(activeLight == Light.RED ? RED_ON : RED_OFF);
         g2d.fillOval(lampX, topY, diameter, diameter);
 
-        // Sarı Lamba (Orta)
+        
         g2d.setColor(activeLight == Light.YELLOW ? YELLOW_ON : YELLOW_OFF);
         g2d.fillOval(lampX, topY + diameter + gap, diameter, diameter);
 
-        // Yeşil Lamba (Alt)
+        
         g2d.setColor(activeLight == Light.GREEN ? GREEN_ON : GREEN_OFF);
         g2d.fillOval(lampX, topY + 2 * (diameter + gap), diameter, diameter);
     }
